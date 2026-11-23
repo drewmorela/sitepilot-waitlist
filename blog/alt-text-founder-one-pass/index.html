@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Alt text a founder can check in one pass — SitePilot by Zed</title>
+  <meta name="description" content="What alt text is for, the four ways it goes wrong in SEO-agent drafts, and a one-pass check a small SaaS founder can run on every image before a post goes live." />
+  <link rel="canonical" href="https://drewmorela.github.io/sitepilot-waitlist/blog/alt-text-founder-one-pass/" />
+  <link rel="stylesheet" href="../../styles.css" />
+</head>
+<body>
+  <div class="draft-banner">Dogfood blog · SitePilot by Zed · quality-gated cadence</div>
+
+  <header class="wrap nav">
+    <div class="brand"><span class="mark" aria-hidden="true"></span> SitePilot <span style="color:var(--muted);font-weight:500;font-size:.9rem">by Zed</span></div>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="../../index.html">Home</a>
+      <a href="../../problem.html">The problem</a>
+      <a href="../">Blog</a>
+      <a class="btn btn-primary" href="../../index.html#waitlist" style="padding:.55rem 1rem;font-size:.9rem">Join waitlist</a>
+    </nav>
+  </header>
+
+  <main>
+    <article class="wrap blog-article">
+      <p class="blog-meta"><a href="../">← Blog</a> · <time datetime="2026-11-23">2026-11-23</time></p>
+      <h1>Alt text a founder can check in one pass</h1>
+<p>Alt text is the short description attached to an image on a web page. In Markdown it sits inside the square brackets of an image line. In HTML it is the <code>alt</code> attribute on an <code>&lt;img&gt;</code> tag. Most visitors never see it. The people who rely on it see nothing else.</p>
+<p>This post is for founders of small software companies who approve blog posts rather than write them. The goal behind every post on this blog stays the same: <strong>more qualified people engaging with the product every month while the team keeps building.</strong> Images that explain the product only help that goal if everyone can get the explanation, including a reader using a screen reader, a reader on a slow connection where images fail to load, and a search engine trying to understand what the picture shows.</p>
+<p>The good news is that alt text is one of the few parts of a post a founder can check quickly. You do not need to read the whole draft again. You need one pass over the images, with three questions per image.</p>
+<h2>What alt text is actually for</h2>
+<p>Alt text replaces the image when the image is not available. A screen reader reads it aloud. A browser shows it in place of a broken image. A search engine uses it, along with the text around the image, to understand what the picture is.</p>
+<p>So the test is simple: <strong>if the image disappeared, would the alt text carry the same point?</strong> For a product screenshot, that point is usually what the reader should notice, not every pixel on the screen.</p>
+<ul><li>Weak: &quot;Dashboard screenshot&quot;</li><li>Better: &quot;Approval queue with two drafts waiting, each showing which QA gates passed&quot;</li></ul>
+<p>The better version tells someone who cannot see the image why the image is there. It also happens to describe the product in plain words, which is what a qualified reader came for.</p>
+<h2>Four ways alt text goes wrong in agent drafts</h2>
+<p>An SEO agent, a freelancer, or a founder in a hurry will produce the same four mistakes. None of them are hard to spot once you know the shapes.</p>
+<ol><li><strong>Missing.</strong> The image line has empty brackets, or the <code>&lt;img&gt;</code> tag has no <code>alt</code> at all. A screen reader may then read out the file name, which is rarely helpful.</li><li><strong>Placeholder.</strong> The alt says &quot;image,&quot; &quot;screenshot,&quot; &quot;img,&quot; or &quot;photo 2.&quot; It confirms that an image exists and nothing else.</li><li><strong>File name.</strong> The alt is <code>dashboard-v3-final.png</code> or simply repeats the file name without the extension. This usually means a tool filled the field automatically.</li><li><strong>Stuffed.</strong> The alt is a string of keywords: &quot;SEO tool SaaS SEO blog automation best SEO software.&quot; This is the image version of keyword stuffing. It reads badly out loud and adds nothing a search engine cannot already see in the text. The same restraint that applies to <a href="../title-tags-match-cluster-sentence/">title tags that match the cluster sentence</a> applies here.</li></ol>
+<p>The first three are mechanical, so a machine should catch them. The fourth needs a human read, but it takes seconds.</p>
+<h2>The one-pass check</h2>
+<p>When a draft reaches you, scroll only to the images. For each one, ask:</p>
+<table><tr><th>Question</th><th>Pass looks like</th><th>Fail looks like</th></tr><tr><td>Does it say what the reader should notice?</td><td>&quot;Settings page with the two-posts-per-week cap turned on&quot;</td><td>&quot;Settings screenshot&quot;</td></tr><tr><td>Would it make sense read aloud with no image?</td><td>One plain sentence or phrase</td><td>A list of keywords or a file name</td></tr><tr><td>Is anything in it untrue?</td><td>Describes what is actually on screen</td><td>Mentions a feature, number, or customer the image does not show</td></tr></table>
+<p>That third question matters more than it looks. Alt text is still copy on your site. If an agent writes &quot;dashboard showing 300% traffic growth&quot; and the screenshot shows a test account, you have just published a claim you cannot back up. The rule from <a href="../customer-evidence-snippets-without-fake-case-studies/">customer evidence without fake case studies</a> holds for images too: describe what is there, not what you wish were there.</p>
+<p>Some images are purely decorative, like a background shape or a divider. Those should be skipped by screen readers. The clean way to say so in HTML is an empty <code>alt</code> together with an explicit marker such as <code>role=&quot;presentation&quot;</code>. An empty alt with no marker looks identical to a forgotten one, so on this blog we treat it as a fail. If an image is decorative, say so on purpose.</p>
+<h2>The gate: catch the mechanical mistakes before you see the draft</h2>
+<p>The <a href="../qa-gates-before-you-publish/">quality gates before you publish</a> on this blog check structure, readability, brand fit, and links before a founder ever reads a draft. The structure gate already counts headings, which is how it catches <a href="../two-h1s-qa-gate/">two H1s sneaking into a draft</a>. Alt text now sits in the same gate.</p>
+<p>The check works like this:</p>
+<table><tr><th>Step</th><th>What it does</th></tr><tr><td>Ignore code</td><td>Image syntax inside a code sample is an example, not an image, so it is skipped</td></tr><tr><td>Find every image</td><td>Markdown image lines and any raw <code>&lt;img&gt;</code> tag written into the post</td></tr><tr><td>Require alt</td><td>A missing <code>alt</code>, or empty brackets in Markdown, fails</td></tr><tr><td>Allow decorative on purpose</td><td>An empty <code>alt</code> passes only when the tag also says <code>role=&quot;presentation&quot;</code>, <code>role=&quot;none&quot;</code>, or <code>aria-hidden=&quot;true&quot;</code></td></tr><tr><td>Reject placeholders</td><td>&quot;image,&quot; &quot;img,&quot; &quot;screenshot,&quot; &quot;photo,&quot; &quot;figure,&quot; and numbered versions of them fail</td></tr><tr><td>Reject file names</td><td>Alt text ending in <code>.png</code>, <code>.jpg</code>, <code>.webp</code> and similar, or matching the file name, fails</td></tr></table>
+<p>A fail names the image and the reason, for example &quot;Markdown image &#x27;img/queue.png&#x27; has placeholder alt &#x27;screenshot&#x27;.&quot; The writer fixes it and runs the check again. The founder never sees that round.</p>
+<p>When we added the rule, we ran it against every post already published here. All of them passed, for a plain reason: none of them use images yet. That is worth saying honestly. The gate exists so the first post with a product screenshot does not ship with &quot;image1.png&quot; as its description. Rules are cheapest to add before the problem shows up.</p>
+<h2>Where this fits in the approval flow</h2>
+<p>Your job in <a href="../approve-without-becoming-editor/">approving without becoming the editor</a> is to answer a few yes-or-no questions about fit and accuracy. Alt text slots into that cleanly:</p>
+<ol><li>The writer drafts from the <a href="../one-screen-content-brief/">one-screen content brief</a>, which should note any screenshots the post needs.</li><li>The automated gates run. Missing, placeholder, and file-name alt text fail here.</li><li>You read for meaning. On images, you ask only the three questions above.</li><li>If a screenshot shows an old version of the product, flag it for the next <a href="../refresh-or-rewrite-aging-post/">refresh instead of a rewrite</a>.</li></ol>
+<p>It is the same split as the <a href="../meta-description-founder-approves-30-seconds/">30-second meta description check</a>: machines handle the format, the founder handles the truth.</p>
+<h2>Start this week</h2>
+<ol><li>Open your three most recent posts with images and read only the alt text.</li><li>Replace any missing, placeholder, or file-name alt with one plain sentence about what the reader should notice.</li><li>Mark purely decorative images as decorative on purpose, not by leaving the field blank.</li><li>Add an alt-text rule to your pre-publish checklist, and automate the mechanical part if you can.</li><li>Keep your own pass to three questions per image.</li></ol>
+<p>If you want a publishing agent that runs these checks on every post before it reaches you, <a href="../../index.html#waitlist">join the SitePilot waitlist</a>. This blog runs on the same rules.</p>
+      <p class="blog-cta">Want this cadence on your product blog? <a href="../../index.html#waitlist">Join the SitePilot waitlist</a>.</p>
+    </article>
+  </main>
+
+  <footer class="wrap footer">
+    <div>© 2026 Zed · SitePilot · Dogfood post</div>
+    <nav aria-label="Site">
+      <a href="../../index.html">Home</a>
+      <a href="../">Blog</a>
+      <a href="../../index.html#waitlist">Waitlist</a>
+    </nav>
+  </footer>
+</body>
+</html>
