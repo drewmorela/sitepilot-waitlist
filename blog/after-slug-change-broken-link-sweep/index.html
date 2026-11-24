@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>After a slug change: the five-minute broken-link sweep — SitePilot by Zed</title>
+  <meta name="description" content="Why changing a post&#x27;s address breaks more than one link, and a five-minute sweep a small SaaS team can run right after a slug change so readers never land on an error page." />
+  <link rel="canonical" href="https://drewmorela.github.io/sitepilot-waitlist/blog/after-slug-change-broken-link-sweep/" />
+  <link rel="stylesheet" href="../../styles.css" />
+</head>
+<body>
+  <div class="draft-banner">Dogfood blog · SitePilot by Zed · quality-gated cadence</div>
+
+  <header class="wrap nav">
+    <div class="brand"><span class="mark" aria-hidden="true"></span> SitePilot <span style="color:var(--muted);font-weight:500;font-size:.9rem">by Zed</span></div>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="../../index.html">Home</a>
+      <a href="../../problem.html">The problem</a>
+      <a href="../">Blog</a>
+      <a class="btn btn-primary" href="../../index.html#waitlist" style="padding:.55rem 1rem;font-size:.9rem">Join waitlist</a>
+    </nav>
+  </header>
+
+  <main>
+    <article class="wrap blog-article">
+      <p class="blog-meta"><a href="../">← Blog</a> · <time datetime="2026-11-24">2026-11-24</time></p>
+      <h1>After a slug change: the five-minute broken-link sweep</h1>
+<p>The slug is the readable last part of a post&#x27;s address, the <code>refresh-or-rewrite-aging-post</code> in <code>/blog/refresh-or-rewrite-aging-post/</code>. Most of the time it should never change. Sometimes it has to: a product was renamed, the old slug promised something the post no longer covers, or a typo made it into the address on launch day.</p>
+<p>The change itself takes seconds. The cleanup is what gets skipped, and readers who follow old links hit an error page instead of the answer they came for.</p>
+<p>This post is for founders of small software companies who approve blog posts rather than maintain the site. The goal behind every post on this blog stays the same: <strong>more qualified people engaging with the product every month while the team keeps building.</strong> A reader who clicks a link and lands on a dead page is a reader you earned and then lost.</p>
+<h2>Why one slug change breaks more than one link</h2>
+<p>A post does not live at its address alone. Other things point at it, and each of them was written with the old slug baked in:</p>
+<table><tr><th>Where the old address lives</th><th>What happens after the change</th></tr><tr><td>Links inside your other posts</td><td>Readers mid-article click through to an error</td></tr><tr><td>The blog index and sitemap</td><td>Search engines are told to look at an address that is gone</td></tr><tr><td>The page&#x27;s own canonical tag</td><td>The page names a dead address as its real home</td></tr><tr><td>Links in old emails, social posts, and other sites</td><td>Strangers arrive at an error with no way forward</td></tr></table>
+<p>The first three you control completely. The fourth you cannot edit, which is exactly why a redirect matters.</p>
+<p>The <a href="../canonical-url-mistakes-refreshing-post/">canonical URL post</a> covers the address question from the other side: a refresh should keep the slug, and if a slug truly must change, the old address needs a permanent redirect and the new page needs a canonical that names the new address. This post is the part that comes right after: making sure nothing on your own site still points at the old one.</p>
+<h2>First, confirm the slug really has to change</h2>
+<p>The cheapest sweep is the one you never run. Before approving a slug change, ask one question: is this a refresh or a rewrite?</p>
+<p>If the post covers the same topic for the same reader, it is a refresh, and the <a href="../refresh-or-rewrite-aging-post/">refresh-or-rewrite call</a> says to keep the address. You can change the title tag, the H1, and most of the body without touching the slug. If the topic has drifted so far that the old slug is misleading, you are writing a new post. In that case the <a href="../when-to-kill-a-draft-not-rewrite/">kill-or-rewrite decision</a> comes first, and the old post gets either a redirect to the new one or an honest retirement.</p>
+<p>A slug change that survives that question is a real one. Now sweep.</p>
+<h2>The five-minute sweep</h2>
+<p>Run this in the same sitting as the publish, not next week. Each step is a yes-or-no check, and each has a clear fix.</p>
+<ol><li><strong>Redirect the old address.</strong> Load the old URL in a private browser window. It should land on the new post, not an error. If your host cannot do server redirects, a small page at the old address that sends readers to the new one is better than nothing.</li><li><strong>Search your own posts for the old slug.</strong> Search every post file for the old slug, not the full address, so you catch relative links, absolute links, and links with tracking parameters in one pass. Replace each hit with the new address in its canonical form. On a small blog this is one search across your Markdown or HTML files.</li><li><strong>Update the index and the sitemap.</strong> The blog index entry and the sitemap line should both carry the new address, exactly as the canonical tag writes it, with the same trailing-slash style.</li><li><strong>Check the new page&#x27;s canonical.</strong> It should name the new address, and that address should load directly with a normal success response. A canonical that still names the old slug tells search engines the real page is a redirect.</li><li><strong>Click every link you changed.</strong> Not a sample. Every one. A changed link that now has a typo is a new broken link, and you just created it.</li></ol>
+<p>On a blog with a few dozen posts, the search in step two is the only part that takes real time, and it is the part a script does best.</p>
+<h2>What a script should catch before you do</h2>
+<p>Most of the sweep is mechanical, so it belongs in a gate rather than in a founder&#x27;s afternoon. The <a href="../qa-gates-before-you-publish/">quality gates before you publish</a> on this blog already check structure and links before a draft reaches a human. We added one more check for this exact problem.</p>
+<p>For every link in every published post, the check works out which internal page it points to, then fails unless that page is really live:</p>
+<table><tr><th>Link shape</th><th>Passes only if</th></tr><tr><td>A link to another post</td><td>That slug exists in the published posts, in the sitemap, and as a built page</td></tr><tr><td>A full address on our own site</td><td>It resolves to one of those same live pages</td></tr><tr><td>A link to the home page waitlist</td><td>The home page exists and still has that anchor</td></tr><tr><td>Any other internal shape, such as a missing trailing slash</td><td>Never; it fails as a future broken link</td></tr></table>
+<p>A fail names the file and the link, so the fix is obvious. A forward link to a post that is scheduled but not live yet is reported as pending, so it cannot slip through quietly. Links inside code samples are ignored, because they are examples, not links.</p>
+<p>When we added it, we ran it against every post already published here, and all of them passed. That is the honest baseline, and it is the reason to add the check now. The first time a slug changes, the check will list every post that still points at the old address before anything goes live.</p>
+<h2>Where this fits with link debt</h2>
+<p>A broken link is the worst kind of <a href="../internal-link-debt-orphan-posts/">internal link debt</a>, because it is the only kind that actively hurts a reader. An orphan post is a missed chance; a dead link is a broken promise.</p>
+<p>So the order matters. Fix broken edges first, then add new links. If the slug change also leaves the renamed post with fewer inbound links than before, run a short pass with the <a href="../reciprocal-linking-checklist/">reciprocal linking checklist</a> so the post is connected to its closest siblings again. Keep it capped. Two or three useful links beat ten forced ones, which is the same point made in <a href="../internal-links-that-move-buyers/">internal links that move buyers</a>.</p>
+<h2>What the founder actually approves</h2>
+<p>A slug change should reach you as one line, already checked: &quot;Slug changed from X to Y. Redirect in place. Old slug found in four posts, all updated. Link check passed.&quot; Your job is the judgment call, not the search. Ask whether the new slug is worth the change, and whether the post still says what the old address promised.</p>
+<p>That fits the same split described in <a href="../approve-without-becoming-editor/">approving without becoming the editor</a>: machines handle the format, the founder handles the meaning.</p>
+<h2>Start this week</h2>
+<ol><li>Pick one post whose slug you have changed, or meant to change.</li><li>Load its old address in a private window and see where it goes.</li><li>Search your posts for the old slug and fix every hit.</li><li>Add a link check to your pre-publish gate so the next change is caught automatically.</li><li>Keep the habit: no slug change ships without the sweep in the same sitting.</li></ol>
+<p>If you want a publishing agent that runs these checks on every post before it reaches you, <a href="../../index.html#waitlist">join the SitePilot waitlist</a>. This blog runs on the same rules.</p>
+      <p class="blog-cta">Want this cadence on your product blog? <a href="../../index.html#waitlist">Join the SitePilot waitlist</a>.</p>
+    </article>
+  </main>
+
+  <footer class="wrap footer">
+    <div>© 2026 Zed · SitePilot · Dogfood post</div>
+    <nav aria-label="Site">
+      <a href="../../index.html">Home</a>
+      <a href="../">Blog</a>
+      <a href="../../index.html#waitlist">Waitlist</a>
+    </nav>
+  </footer>
+</body>
+</html>
