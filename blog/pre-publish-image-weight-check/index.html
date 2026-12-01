@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>The pre-publish image weight check (fast pages without a developer) — SitePilot by Zed</title>
+  <meta name="description" content="Why heavy images slow down blog posts, the four ways they sneak into SEO-agent drafts, and a short weight check a small SaaS founder can run before a post goes live, no developer required." />
+  <link rel="canonical" href="https://drewmorela.github.io/sitepilot-waitlist/blog/pre-publish-image-weight-check/" />
+  <link rel="stylesheet" href="../../styles.css" />
+</head>
+<body>
+  <div class="draft-banner">Dogfood blog · SitePilot by Zed · quality-gated cadence</div>
+
+  <header class="wrap nav">
+    <div class="brand"><span class="mark" aria-hidden="true"></span> SitePilot <span style="color:var(--muted);font-weight:500;font-size:.9rem">by Zed</span></div>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="../../index.html">Home</a>
+      <a href="../../problem.html">The problem</a>
+      <a href="../">Blog</a>
+      <a class="btn btn-primary" href="../../index.html#waitlist" style="padding:.55rem 1rem;font-size:.9rem">Join waitlist</a>
+    </nav>
+  </header>
+
+  <main>
+    <article class="wrap blog-article">
+      <p class="blog-meta"><a href="../">← Blog</a> · <time datetime="2026-12-01">2026-12-01</time></p>
+      <h1>The pre-publish image weight check (fast pages without a developer)</h1>
+<p>Image weight is how much data an image makes a reader download before they can see it. A screenshot saved straight from a large monitor can outweigh all the text around it. The reader never sees the file size. They see a post that takes a moment too long to appear.</p>
+<p>This post is for founders of small software companies who approve blog posts rather than build the site. The goal behind every post on this blog stays the same: <strong>more qualified people engaging with the product every month while the team keeps building.</strong> A reader who gives up on a slow page never reaches the paragraph that explains the product, and image weight is one of the few speed problems a founder can catch without a code editor.</p>
+<p>It pairs with the <a href="../alt-text-founder-one-pass/">alt text check a founder can run in one pass</a>. Alt text makes sure every reader gets the point of an image. The weight check makes sure the image does not cost more to load than the point is worth.</p>
+<h2>Why image weight is a publishing problem, not a developer problem</h2>
+<p>Most page-speed advice is written for developers: caching, scripts, server settings. Those are usually set once. Images are different. A new one arrives with almost every post, and nobody on a small team is assigned to look at its size.</p>
+<p>That makes images a publishing decision. The person who approves the headline is also approving a file every reader has to download. The good news is that the check is mechanical. You do not need to understand how browsers render pages.</p>
+<h2>Four ways heavy images sneak into agent drafts</h2>
+<p>An SEO agent, a freelancer, or a founder in a hurry tends to produce the same four problems.</p>
+<table><tr><th>Problem</th><th>What it looks like</th><th>Why it hurts</th></tr><tr><td><strong>Oversized dimensions</strong></td><td>A screenshot thousands of pixels wide shown in a narrow blog column</td><td>The reader downloads pixels the page will never display</td></tr><tr><td><strong>Wrong format</strong></td><td>A photo saved as PNG, or a flat diagram saved as a large JPEG</td><td>The same picture could be a much smaller file</td></tr><tr><td><strong>Uncompressed export</strong></td><td>A file saved at maximum quality straight from a design tool</td><td>Quality nobody can see on screen, paid for in load time</td></tr><tr><td><strong>Missing size hints</strong></td><td>An <code>&lt;img&gt;</code> tag with no <code>width</code> and <code>height</code></td><td>Text jumps around as the image loads, and readers lose their place</td></tr></table>
+<p><strong>Oversized dimensions</strong> are the most common. A screenshot keeps every pixel of the display it was taken on, even when the blog column shows it much smaller. Resize it to roughly the largest width your layout actually shows.</p>
+<p><strong>Wrong format</strong> happens because tools default to whatever they default to. As a rough guide: photos compress well as JPEG or WebP, flat screenshots and diagrams with sharp text usually do better as PNG or WebP, and simple icons and logos are often best as SVG. You only need to notice when a format is obviously wrong.</p>
+<p><strong>Uncompressed exports</strong> are the quiet one. The top quality setting in an image tool is rarely needed for a blog screenshot, and the difference is usually invisible at normal size.</p>
+<p><strong>Missing size hints</strong> are not about file size, but they belong in the same check. When an <code>&lt;img&gt;</code> tag declares <code>width</code> and <code>height</code>, the browser reserves the space before the file arrives, so the paragraph a reader is halfway through does not slide away.</p>
+<h2>The weight check before you approve</h2>
+<p>Here is the check. It takes a minute or two per post, from the draft folder or a page preview.</p>
+<ol><li><strong>How big is the file?</strong> Look at the file size in your file browser, or in the Network panel of your browser&#x27;s developer tools on the preview page. Compare it to the budget your team agreed on (more on that below).</li><li><strong>How wide is it versus how wide it shows?</strong> If the image is far wider than the column it sits in, resize it.</li><li><strong>Is the format sensible for the picture?</strong> Photo, screenshot, or icon: does the file type match?</li><li><strong>Does the tag carry <code>width</code> and <code>height</code>?</strong> If the post uses raw HTML images, both should be there.</li><li><strong>Is only the first image loading right away?</strong> Images further down can use <code>loading=&quot;lazy&quot;</code> so the browser fetches them as the reader scrolls. The first image near the top should load normally, or it will appear late.</li></ol>
+<p>That is the whole check. It fits inside the short review described in <a href="../approve-without-becoming-editor/">approving without becoming the editor</a>: the agent handles the format, the founder handles the judgment. Here the judgment is simple. Does this image earn its weight, or would the post be just as clear without it?</p>
+<h2>Set a budget once, then stop debating it</h2>
+<p>The hard part is not measuring weight. It is deciding what counts as too heavy. Decide once. Pick a per-image file-size limit and a maximum width that match your blog layout, write them into your publishing checklist, and treat anything over the limit as a fail, not a discussion. We will not give you a magic number; the right one depends on your layout and your images. What matters is that it is written down and applied the same way every time.</p>
+<p>This is the same idea behind the <a href="../qa-gates-before-you-publish/">quality gates before you publish</a> on this blog. A gate is useful because it fails closed. &quot;Looks fine to me&quot; is not a gate. &quot;Under the budget, or it does not ship&quot; is.</p>
+<h2>What a script should catch before you do</h2>
+<p>Most of this check belongs in a script rather than in your afternoon. File size, dimensions, file type, and missing size attributes are all machine-readable. The QA gates on this blog already catch <a href="../two-h1s-qa-gate/">two H1s sneaking into a draft</a>, placeholder alt text, and <a href="../anchor-text-founder-approves/">vague anchors like &quot;click here&quot;</a>, failing the post with a named reason before a person reads it.</p>
+<p>That gate now runs an image-weight rule the same way. It lists every image in the draft and fails any local file over the agreed size budget or wider than the agreed maximum width. It also fails an image file that cannot be found, a format that does not belong on a web page, and any raw <code>&lt;img&gt;</code> without size hints. The budget and the width are settings, written down once, not something argued about per post. Images hosted on another site are not downloaded, so their weight is still yours to check.</p>
+<p>In the interest of honesty: at the time of writing, none of the posts published on this blog use images. All 27 published posts passed the new rule, which says little about weight because there was nothing to weigh. Its job is to stay clean when the first product screenshot arrives.</p>
+<h2>Where this fits in the approval flow</h2>
+<p>Image weight slots into the same flow as every other check on this blog:</p>
+<ol><li>The writer drafts from the <a href="../one-screen-content-brief/">one-screen content brief</a>, which should note which screenshots the post needs and why.</li><li>The automated gates run. Alt text, headings, links, and image weight are all checked here.</li><li>You read for meaning. On images, you ask whether each one earns its place and its weight.</li><li>When an old post gets a <a href="../refresh-or-rewrite-aging-post/">refresh instead of a rewrite</a>, check its images too. Older screenshots went in before anyone was checking.</li></ol>
+<p>If a refresh replaces an image with a new file name, remember that anything linking to the old file needs updating. The <a href="../after-slug-change-broken-link-sweep/">broken-link sweep after a slug change</a> works the same way for images as it does for posts.</p>
+<h2>Start this week</h2>
+<ol><li>Open your three most recent posts with images and note the file size and width of each one.</li><li>Resize anything far wider than your blog column, and re-export anything saved at maximum quality.</li><li>Check that raw HTML images declare <code>width</code> and <code>height</code>.</li><li>Pick a per-image budget and a maximum width, and write both into your pre-publish checklist.</li><li>Automate the mechanical part if you can, so your own review stays on whether each image earns its place.</li></ol>
+<p>If you want a publishing agent that runs checks like these on every post before it reaches you, <a href="../../index.html#waitlist">join the SitePilot waitlist</a>. This blog runs on the same rules.</p>
+      <p class="blog-cta">Want this cadence on your product blog? <a href="../../index.html#waitlist">Join the SitePilot waitlist</a>.</p>
+    </article>
+  </main>
+
+  <footer class="wrap footer">
+    <div>© 2026 Zed · SitePilot · Dogfood post</div>
+    <nav aria-label="Site">
+      <a href="../../index.html">Home</a>
+      <a href="../">Blog</a>
+      <a href="../../index.html#waitlist">Waitlist</a>
+    </nav>
+  </footer>
+</body>
+</html>
