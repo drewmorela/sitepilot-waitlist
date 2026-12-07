@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Two posts, one question: the overlap check before the second one ships — SitePilot by Zed</title>
+  <meta name="description" content="Before an SEO agent drafts a new post, check it against what is already published so two pages do not split attention on one buyer question. A short overlap check a small SaaS founder can run." />
+  <link rel="canonical" href="https://drewmorela.github.io/sitepilot-waitlist/blog/two-posts-one-question-overlap-check/" />
+  <link rel="stylesheet" href="../../styles.css" />
+</head>
+<body>
+  <div class="draft-banner">Dogfood blog · SitePilot by Zed · quality-gated cadence</div>
+
+  <header class="wrap nav">
+    <div class="brand"><span class="mark" aria-hidden="true"></span> SitePilot <span style="color:var(--muted);font-weight:500;font-size:.9rem">by Zed</span></div>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="../../index.html">Home</a>
+      <a href="../../problem.html">The problem</a>
+      <a href="../">Blog</a>
+      <a class="btn btn-primary" href="../../index.html#waitlist" style="padding:.55rem 1rem;font-size:.9rem">Join waitlist</a>
+    </nav>
+  </header>
+
+  <main>
+    <article class="wrap blog-article">
+      <p class="blog-meta"><a href="../">← Blog</a> · <time datetime="2026-12-07">2026-12-07</time></p>
+      <h1>Two posts, one question: the overlap check before the second one ships</h1>
+<p>A small SaaS blog does not usually get messy because of one bad post. It gets messy because of two decent posts that answer the same question. Together they split the attention one strong page would have earned: readers land on whichever one a search engine picked, internal links point at both, and nobody knows which page to update when the product changes.</p>
+<p>Most advice on this arrives after the fact: find two overlapping pages during a cleanup and merge them. This blog covers that in the <a href="../internal-link-debt-orphan-posts/">internal link debt cleanup</a> and in deciding whether to <a href="../refresh-or-rewrite-aging-post/">refresh or rewrite an aging post</a>. But a merge is repair work. It is cheaper to catch the overlap before the second post is drafted.</p>
+<p>This post is for founders who approve agent-drafted posts. The goal stays the same: <strong>more qualified people engaging with the product every month while the team keeps building.</strong></p>
+<h2>Why overlap happens with an agent in the loop</h2>
+<p>An agent drafting two posts a week is good at producing angles on demand and less good at remembering that one already shipped weeks ago under a different title. Overlap usually comes from three places:</p>
+<table><tr><th>Source</th><th>What it looks like</th><th>Why it slips through</th></tr><tr><td><strong>Same question, new words</strong></td><td>&quot;How often should we post?&quot; and &quot;Picking a publishing rhythm&quot;</td><td>Titles differ, so a quick scan of the blog index misses it</td></tr><tr><td><strong>A sequel that drifts back</strong></td><td>A follow-up post that ends up re-explaining the original</td><td>The draft started as a sequel and lost its own angle along the way</td></tr><tr><td><strong>A refresh published as new</strong></td><td>An updated version goes up at a new address instead of replacing the old one</td><td>It felt faster than editing the original</td></tr></table>
+<p>The third case is covered in <a href="../canonical-url-mistakes-refreshing-post/">canonical URL mistakes when refreshing a post</a>. This post is about the first two, which you can stop before drafting starts.</p>
+<h2>The check: one question, asked before the brief</h2>
+<p>The check runs at the brief stage, not the draft stage. Once a draft exists, the effort is spent and it is tempting to ship it anyway. The question is:</p>
+<blockquote><p>Is there already a live post on this blog that a reader with this exact question would be satisfied by?</p></blockquote>
+<p>If yes, the new post should not be written as planned. If you are not sure, look harder before drafting, not after.</p>
+<p>To answer it quickly, compare three things against every published post:</p>
+<ol><li><strong>The cluster sentence.</strong> Each post should trace back to one sentence naming the buyer, the job, and the product surface, as described in <a href="../cluster-sentence-that-survives-qa/">writing a cluster sentence that survives QA</a>. The same sentence and job twice is the strongest sign of overlap.</li><li><strong>The title and description.</strong> If the planned title could swap with an existing one unnoticed, the posts overlap. The post on <a href="../title-tags-match-cluster-sentence/">title tags that match the cluster sentence</a> explains why each title should name its own job.</li><li><strong>The customer question.</strong> If the brief started from a real customer question, check whether an existing post already answers that question in its first few paragraphs.</li></ol>
+<h2>What a script can flag, and what it cannot</h2>
+<p>The mechanical part is a word comparison: take the planned title, description, and slug, drop common words like &quot;the&quot;, and count the remaining words shared with each published post. Pairs above a threshold get flagged for a person.</p>
+<p>The threshold is a setting you choose, not a measured truth. Low flags more pairs and costs review time; high flags fewer and misses some. Pick one, watch what it flags for a few weeks, and adjust.</p>
+<p>We ran a quick version of this comparison on titles and slugs across the 29 posts published on this blog, which makes 406 pairs. Two results are worth showing, because they point in opposite directions:</p>
+<ul><li><strong>The most similar pair</strong> was <a href="../anchor-text-founder-approves/">anchor text a founder can approve</a> and <a href="../meta-description-founder-approves-30-seconds/">a meta description a founder can approve in 30 seconds</a>. They share 3 of 11 distinct words (&quot;founder&quot; and two forms of &quot;approve&quot;). They do not overlap: one is about link wording, the other about search snippets. The shared words come from a series pattern, not a shared question.</li><li><strong>The next pair</strong> was <a href="../approve-without-becoming-editor/">approve without becoming the editor</a> and its follow-up, <a href="../approve-without-becoming-editor-week-3/">what that looks like in week 3</a>, sharing 3 of 12 words. That one is a deliberate sequel. It earns its own page because it answers a different question: not &quot;how do I review?&quot; but &quot;is my review getting shorter by week three?&quot;</li></ul>
+<p>Neither pair is a real duplicate. That is the honest lesson: word overlap tells you where to look, not what to decide. A flag means &quot;compare these two pages,&quot; never &quot;these are the same.&quot;</p>
+<p>Run on this post&#x27;s own title, the comparison put the <a href="../customer-question-brief-for-saas-posts/">customer-question brief</a> closest, sharing &quot;posts&quot; and &quot;question&quot;. Different job again: building a brief, not checking it against the archive.</p>
+<h2>Three outcomes when the check flags a real overlap</h2>
+<p>When a person agrees a flagged pair answers the same question, there are three clean choices.</p>
+<table><tr><th>Outcome</th><th>When to pick it</th><th>What happens</th></tr><tr><td><strong>Refresh the existing post</strong></td><td>The old post is right but thin or dated</td><td>The new material goes into the existing page, and the slot goes to a different topic</td></tr><tr><td><strong>Re-angle the new post</strong></td><td>There is a genuinely different job nearby</td><td>Rewrite the cluster sentence for the new job, then re-run the check</td></tr><tr><td><strong>Drop it</strong></td><td>The existing post already covers it well</td><td>Remove it from the queue; the slot can be skipped</td></tr></table>
+<p>&quot;Ship both and sort it out later&quot; is not on the list. That choice is where the merge work in the cleanup posts comes from.</p>
+<p>Dropping a planned post can feel like losing a week. But a skipped slot is easy to recover from, while a second page on the same question keeps splitting attention for as long as it stays live. The same logic sits behind knowing <a href="../when-to-kill-a-draft-not-rewrite/">when to kill a draft instead of rewriting it</a>: the cheapest post is often the one you decide not to write.</p>
+<h2>Where the check lives in the pipeline</h2>
+<p>The check belongs before the brief, and it repeats once at approval:</p>
+<ol><li><strong>Topic queue.</strong> When a title is added, compare it to the published list. This catches the obvious cases.</li><li><strong>Brief.</strong> When the <a href="../one-screen-content-brief/">one-screen content brief</a> is written, compare its cluster sentence and customer question against the closest flagged posts.</li><li><strong>Approval.</strong> Glance at the overlap note. If it says &quot;closest existing post: X, different because Y,&quot; you judge Y.</li></ol>
+<p>A <a href="../cluster-keyword-map-for-small-saas/">cluster keyword map</a> speeds up step 1: a new title either fills an empty row or lands on an occupied one.</p>
+<h2>What the founder actually approves</h2>
+<p>You should not be hunting through the archive. The agent or a script hands you a short note: the closest published posts, the words they share, and a one-line reason the new post is different. Your job is to decide whether that reason is true. If you cannot tell two posts apart from their titles, a reader will not either.</p>
+<h2>Start this week</h2>
+<ol><li>Write down the next two titles in your queue.</li><li>Compare each against your published list, reading titles and descriptions only.</li><li>For any close match, write one sentence explaining how the new post answers a different question.</li><li>If you cannot write that sentence, refresh the old post, re-angle the new one, or drop it.</li><li>Make the comparison part of adding a title to the queue.</li></ol>
+<p>If you want a publishing agent that checks new topics against what you have already published and leaves you only the judgment call, <a href="../../index.html#waitlist">join the SitePilot waitlist</a>. This blog runs on the same rules.</p>
+      <p class="blog-cta">Want this cadence on your product blog? <a href="../../index.html#waitlist">Join the SitePilot waitlist</a>.</p>
+    </article>
+  </main>
+
+  <footer class="wrap footer">
+    <div>© 2026 Zed · SitePilot · Dogfood post</div>
+    <nav aria-label="Site">
+      <a href="../../index.html">Home</a>
+      <a href="../">Blog</a>
+      <a href="../../index.html#waitlist">Waitlist</a>
+    </nav>
+  </footer>
+</body>
+</html>
