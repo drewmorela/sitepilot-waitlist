@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Links out a founder can stand behind: the external link check before publish — SitePilot by Zed</title>
+  <meta name="description" content="When an SEO agent&#x27;s draft cites another site, check four things before you publish: the source is real, still live, served over https, and worth sending a reader away for. A short pre-publish check for small SaaS founders." />
+  <link rel="canonical" href="https://drewmorela.github.io/sitepilot-waitlist/blog/external-links-founder-checks/" />
+  <link rel="stylesheet" href="../../styles.css" />
+</head>
+<body>
+  <div class="draft-banner">Dogfood blog · SitePilot by Zed · quality-gated cadence</div>
+
+  <header class="wrap nav">
+    <div class="brand"><span class="mark" aria-hidden="true"></span> SitePilot <span style="color:var(--muted);font-weight:500;font-size:.9rem">by Zed</span></div>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="../../index.html">Home</a>
+      <a href="../../problem.html">The problem</a>
+      <a href="../">Blog</a>
+      <a class="btn btn-primary" href="../../index.html#waitlist" style="padding:.55rem 1rem;font-size:.9rem">Join waitlist</a>
+    </nav>
+  </header>
+
+  <main>
+    <article class="wrap blog-article">
+      <p class="blog-meta"><a href="../">← Blog</a> · <time datetime="2026-12-08">2026-12-08</time></p>
+      <h1>Links out a founder can stand behind: the external link check before publish</h1>
+<p>Every link is a small promise. A link to another site promises that the source is real, still says what your post claims, and is worth leaving your page for.</p>
+<p>Internal links are easy to check because you own both ends. This blog runs an <a href="../after-slug-change-broken-link-sweep/">after-slug-change broken-link sweep</a> for exactly that reason. External links are harder. You do not control the other end, and an SEO agent can produce a confident citation that points at nothing.</p>
+<p>This post is for founders who approve agent-drafted posts. The goal stays the same: <strong>more qualified people engaging with the product every month while the team keeps building.</strong> A reader who clicks a citation and lands on an error page trusts the next post less.</p>
+<h2>How external links differ from the internal sweep</h2>
+<p>The internal sweep asks one question: does this address resolve to a page we publish? A script answers it fully, because the published list sits in the repository.</p>
+<p>An external link raises four questions, and a script can only answer two of them.</p>
+<table><tr><th>Question</th><th>Internal link</th><th>External link</th><th>Who answers it</th></tr><tr><td><strong>Is it real?</strong></td><td>Yes if the slug is published</td><td>The page might never have existed</td><td>Script, partly; a person for &quot;is this the source the agent meant?&quot;</td></tr><tr><td><strong>Is it still live?</strong></td><td>Only changes when we change it</td><td>Can break any day, silently</td><td>Script, at publish time</td></tr><tr><td><strong>Is it https?</strong></td><td>Same host, same rules</td><td>Older sources still use plain http</td><td>Script</td></tr><tr><td><strong>Is it worth the click?</strong></td><td>We wrote it, so we judged it</td><td>Someone else decided what is on the page</td><td>A person, every time</td></tr></table>
+<p>So the external check splits in two: a mechanical pass that a script runs before you see the draft, and a judgment pass that stays with you.</p>
+<h2>Why agent drafts need this check</h2>
+<p>An agent asked to &quot;support the point with a source&quot; will try to. Three things go wrong often enough to plan for:</p>
+<ol><li><strong>A plausible address that does not exist.</strong> The domain is real, the path looks right, and the page has never been there. The link reads fine in the draft and fails the moment a reader clicks it.</li><li><strong>A real page that does not say what the sentence claims.</strong> The source exists, but the statistic or quote attributed to it is not on the page, or comes from a different year.</li><li><strong>A source chosen because it ranks, not because it is good.</strong> A thin listicle or a competitor&#x27;s sales page, cited because it appeared near the top of a search.</li></ol>
+<p>The first is mechanical. The second and third need a person. This blog handles proof the same way: the post on <a href="../customer-evidence-snippets-without-fake-case-studies/">customer evidence snippets without fake case studies</a> treats an unverifiable claim as a fail, not a style issue. The same rule applies to a claim that rests on someone else&#x27;s page.</p>
+<h2>The four-question check before you publish</h2>
+<p>For every link that leaves your site, ask these four questions in order. Stop at the first &quot;no.&quot;</p>
+<ol><li><strong>Is the source real?</strong> Open it. Does the page exist, and is it the page the sentence describes, not a homepage or a search result?</li><li><strong>Is it still live?</strong> It should load directly. If it redirects somewhere else, check where it lands. A redirect to the same publisher&#x27;s new address is fine; a redirect to an unrelated site or a parked domain is not.</li><li><strong>Is it https?</strong> A plain <code>http://</code> link sends readers to a page their browser may warn them about. If the source offers an https version, use it; if it does not, think hard about whether you need it.</li><li><strong>Is it worth sending a reader away for?</strong> Would you send this page to a customer yourself? If the link only exists to look thorough, cut it.</li></ol>
+<p>If a link fails question 1 or 4, drop it, often with the claim. If it fails 2 or 3, look for the current or secure version.</p>
+<h2>What a script can flag, and what it cannot</h2>
+<p>We built this check into the pipeline as a small script that runs next to the internal link checker at QA time, before a draft is approved. For each link that points away from this blog, it does three things:</p>
+<ul><li><strong>Fails any plain <code>http://</code> link</strong>, including one to our own site written the old way, and any link with a malformed or placeholder address.</li><li><strong>Fails any link that does not answer 200 when requested</strong> in live mode, and any link whose redirects drop down to plain http. A redirect to a different host is flagged as a note for a person to check, not passed silently.</li><li><strong>Lists every outbound domain</strong> in the draft, with how many links point at each, so the approver sees at a glance where the post sends readers.</li></ul>
+<p>What it cannot do is open the page and read it. It does not know whether the source supports the sentence or whether a reader will thank you for the detour. Questions 1 and 4 stay human. The script&#x27;s job is to make sure that by the time you spend a minute on them, the broken and insecure links are already gone.</p>
+<p>We also ran it over the archive. Across the 30 posts published on this blog before this one, the script found <strong>0 external links</strong>. The internal link checker counts 256 links in those same posts, and every one points back to this site: another post, the blog index, or the waitlist. The only <code>https://</code> strings in post bodies are two placeholders inside copy-and-paste email templates, which are plain text, not links. So this gate has nothing to catch here yet. That is the point of building it now, before an agent draft brings in the first one.</p>
+<h2>Where the external check sits next to the other link checks</h2>
+<p>Links on this blog now pass three checks, each with a different job:</p>
+<ol><li><strong>Anchor wording.</strong> The words a reader clicks should describe the destination. The guide to <a href="../anchor-text-founder-approves/">anchor text a founder can approve</a> covers the plain-language test, and a script catches vague or bare-URL anchors.</li><li><strong>Internal targets.</strong> Every link to our own pages must resolve to a page we actually publish, a rule that sits among the <a href="../qa-gates-before-you-publish/">QA gates before you publish</a>. The reasons internal links matter in the first place are in <a href="../internal-links-that-move-buyers/">internal links that move buyers</a>.</li><li><strong>External targets.</strong> The check in this post: https, live, listed by domain, then judged by a person.</li></ol>
+<p>Each one makes the next cheaper: by the time you see the outbound list, the wording and internal targets are already settled.</p>
+<h2>What the founder actually approves</h2>
+<p>You should not be clicking every link in every draft. The script hands you a short note: the outbound domains and anything flagged. Your part is the two questions a script cannot answer: is this the right source, and is it worth the reader&#x27;s click?</p>
+<p>This keeps review short, which is the whole idea behind learning to <a href="../approve-without-becoming-editor/">approve without becoming the editor</a>. If the outbound list shows a domain you do not recognize, that is where your minute goes.</p>
+<h2>Start this week</h2>
+<ol><li>Open your last three published posts and list every link that leaves your site.</li><li>For each one, ask the four questions: real, live, https, worth the click.</li><li>Fix or drop anything that fails, starting with dead and plain-http links.</li><li>Ask whoever drafts your posts, agent or person, to include an outbound-domain list with every draft.</li></ol>
+<p>If you want a publishing agent that checks every outbound link before you see the draft and leaves you only the judgment call, <a href="../../index.html#waitlist">join the SitePilot waitlist</a>. This blog runs on the same rules.</p>
+      <p class="blog-cta">Want this cadence on your product blog? <a href="../../index.html#waitlist">Join the SitePilot waitlist</a>.</p>
+    </article>
+  </main>
+
+  <footer class="wrap footer">
+    <div>© 2026 Zed · SitePilot · Dogfood post</div>
+    <nav aria-label="Site">
+      <a href="../../index.html">Home</a>
+      <a href="../">Blog</a>
+      <a href="../../index.html#waitlist">Waitlist</a>
+    </nav>
+  </footer>
+</body>
+</html>
