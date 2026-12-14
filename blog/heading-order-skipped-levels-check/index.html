@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Heading order a founder can skim: catching skipped levels before publish — SitePilot by Zed</title>
+  <meta name="description" content="A post&#x27;s headings are its outline. Here is how a heading level gets skipped in agent drafts, the yes-or-no check that catches it before publish, and the 30-second skim a small SaaS founder still does by hand." />
+  <link rel="canonical" href="https://drewmorela.github.io/sitepilot-waitlist/blog/heading-order-skipped-levels-check/" />
+  <link rel="stylesheet" href="../../styles.css" />
+</head>
+<body>
+  <div class="draft-banner">Dogfood blog · SitePilot by Zed · quality-gated cadence</div>
+
+  <header class="wrap nav">
+    <div class="brand"><span class="mark" aria-hidden="true"></span> SitePilot <span style="color:var(--muted);font-weight:500;font-size:.9rem">by Zed</span></div>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="../../index.html">Home</a>
+      <a href="../../problem.html">The problem</a>
+      <a href="../">Blog</a>
+      <a class="btn btn-primary" href="../../index.html#waitlist" style="padding:.55rem 1rem;font-size:.9rem">Join waitlist</a>
+    </nav>
+  </header>
+
+  <main>
+    <article class="wrap blog-article">
+      <p class="blog-meta"><a href="../">← Blog</a> · <time datetime="2026-12-14">2026-12-14</time></p>
+      <h1>Heading order a founder can skim: catching skipped levels before publish</h1>
+<p>Read only the headings of a good blog post and you get its outline: one title, a few sections, and maybe a few smaller points tucked under a section. A reader who skims, a screen reader user jumping from heading to heading, and a search engine all use that outline to decide what the page covers.</p>
+<p>A skipped level breaks the outline quietly. The page looks fine in a browser. The text is all there. But a heading that jumps from a section straight to a sub-sub-point tells everyone reading the structure that something is missing in between.</p>
+<p>This post is for founders of small software companies who approve agent-drafted posts rather than write them. The goal stays the same: <strong>more qualified people engaging with the product every month while the team keeps building.</strong> A post whose outline makes sense is easier to skim, and a reader who can skim it is more likely to stay.</p>
+<h2>What heading order means</h2>
+<p>Headings come in six levels. On a blog post you rarely need more than three:</p>
+<table><tr><th>Level</th><th>Markdown</th><th>What it is for</th></tr><tr><td>H1</td><td><code>#</code></td><td>The one main heading: what this page is about</td></tr><tr><td>H2</td><td><code>##</code></td><td>A section of the post</td></tr><tr><td>H3</td><td><code>###</code></td><td>A smaller point inside one section</td></tr><tr><td>H4 and below</td><td><code>####</code> and more</td><td>A point inside a point; rare on a blog post</td></tr></table>
+<p>The rule is simple. Each heading can go <strong>at most one level deeper</strong> than the heading before it. Going back up is fine, by any number of levels: an H3 can be followed by the next H2. What you cannot do is go from an H2 straight to an H4, or from the H1 straight to an H3.</p>
+<p>The &quot;one H1&quot; part already has its own gate on this blog. The post on <a href="../two-h1s-qa-gate/">catching two H1s before publish</a> explains why a page should have one main heading. Heading order is the next question: once the top is clear, does everything under it nest properly?</p>
+<h2>Why a skipped level matters</h2>
+<p>Three readers use the outline, and a skipped level confuses all three:</p>
+<ul><li><strong>The skimmer.</strong> Someone scanning the page uses heading size to tell sections from sub-points. A jump from a section heading to a much smaller one reads like part of the post went missing.</li><li><strong>The screen reader user.</strong> Many people using assistive tools move through a page by headings and hear each heading&#x27;s level. Accessibility guidance generally asks authors not to skip levels for this reason: the level is part of the map.</li><li><strong>The search engine.</strong> It reads the same structure to understand which parts of the page belong together. A skipped level is not a penalty. It is a page that explains itself less clearly than it could.</li></ul>
+<p>None of these is dramatic on its own. That is why it slips through review: nobody reading the rendered page notices, so it has to be checked on purpose.</p>
+<h2>How skipped levels sneak into agent drafts</h2>
+<p>An SEO agent, or a person in a hurry, picks a heading level for the wrong reason more often than you would expect:</p>
+<ol><li><strong>Picking a level for its size.</strong> The writer wants a smaller heading and reaches for <code>####</code> because it looks right, not because it is a point inside a point.</li><li><strong>Pasting from another document.</strong> A section copied from a doc or an older post keeps its old heading levels, which do not fit where it lands.</li><li><strong>Deleting a section but not its children.</strong> An H2 is cut during editing and its H3s stay behind, now hanging under the wrong section.</li><li><strong>A formatting slip that hides headings.</strong> A code block that is opened and never closed turns everything after it into code. The headings below it are still in the file, but they no longer count as headings.</li></ol>
+<p>The first three are visible in the outline. The fourth is sneakier, and it is the one we actually found in our own files.</p>
+<h2>The check before publish</h2>
+<p>We built this into the pipeline as a small script that runs next to the other QA checks, before a draft is approved. It reads every heading in the post, in order, ignoring anything inside code blocks, and applies a few yes-or-no rules:</p>
+<ul><li><strong>The first heading must be the H1.</strong> A post that opens with a section heading has no top.</li><li><strong>No heading may go more than one level deeper than the one before it.</strong> H2 to H4 fails; H3 back to H2 is fine.</li><li><strong>No heading may be empty.</strong> A heading with no words is a section with no name.</li><li><strong>Every code block must close.</strong> If one never closes, every heading after it is hidden, so the script fails the post rather than checking half of it.</li></ul>
+<p>It also flags the same heading text used twice at the same level as a note, not a failure, because sometimes that is a choice and a person should decide. And it prints the outline, indented by level, so the approver can read the post&#x27;s structure without scrolling through the body.</p>
+<p>What it cannot do is tell you whether the headings are any good. &quot;Section 2&quot; passes every rule and says nothing. That part stays with you.</p>
+<h2>What we found in our own archive</h2>
+<p>We ran the script over the 31 posts published on this blog before this one. Between them they have 275 headings: 31 H1s (one per post), 226 H2s and 18 H3s. The H3s sit in four posts, where they mark numbered steps or named patterns inside one section. Nothing goes deeper than H3, and <strong>no post skips a level.</strong> The 31 live pages show the same counts when we tally the headings in the published HTML.</p>
+<p>The first run did fail one file, and not for a skipped level. In the source file for the <a href="../monday-seo-digest-for-founders/">Monday SEO digest post</a>, a copy-and-paste email template opened a code block that never closed. The live page was fine, because it had been built before that source file drifted. But if the page had been rebuilt from the file as it stood, its last section heading would have turned into code and dropped out of the outline. We closed the code block in the source, and the rerun passed all 31. That is exactly the kind of slip that looks fine until something gets rebuilt, and it is why the check fails closed instead of skipping the rest of the file.</p>
+<h2>The 30-second skim a founder still does</h2>
+<p>The script handles the order. Your part is reading the outline it prints and asking three questions:</p>
+<ol><li><strong>Do the H2s alone tell the story?</strong> Read them top to bottom without the body. If they read like the post&#x27;s argument, the structure is doing its job. This is the same test the <a href="../fail-closed-outline-five-h2s/">fail-closed outline with five H2s</a> applies before a single paragraph is written.</li><li><strong>Does each H3 belong to the section above it?</strong> If an H3 would make sense under a different H2, it is probably in the wrong place.</li><li><strong>Does any heading promise something the post does not deliver?</strong> A heading is a small claim about what comes next. Cut or rename the ones that do not pay off.</li></ol>
+<p>If the draft came from a brief, check the outline against it. The <a href="../one-screen-content-brief/">one-screen content brief</a> lists the H2s before drafting starts, so drift is easy to spot. This keeps review short, which is the idea behind learning to <a href="../approve-without-becoming-editor/">approve without becoming the editor</a>.</p>
+<h2>Where heading order sits next to the other checks</h2>
+<p>Structure on this blog now passes a few small checks, each with one job:</p>
+<ol><li><strong>One main heading.</strong> Exactly one H1 per post.</li><li><strong>Heading order.</strong> The check in this post: no skipped levels, no hidden headings.</li><li><strong>Alt text and image weight.</strong> Every image says what it shows, as covered in <a href="../alt-text-founder-one-pass/">alt text a founder can check in one pass</a>, and is light enough to load fast.</li><li><strong>Links.</strong> Anchors that describe the destination, internal targets that exist, and outbound links worth the click, as in the <a href="../external-links-founder-checks/">external link check before publish</a>.</li></ol>
+<p>All of them sit among the <a href="../qa-gates-before-you-publish/">QA gates before you publish</a>: yes-or-no checks that run before a founder spends a minute on judgment.</p>
+<h2>Start this week</h2>
+<ol><li>Open your last three published posts and read only the headings.</li><li>Mark any jump of more than one level, and any heading that sits under the wrong section.</li><li>Search the source for code blocks that never close.</li><li>Ask whoever drafts your posts, agent or person, to include the heading outline with every draft.</li></ol>
+<p>If you want a publishing agent that checks heading order before you see the draft and hands you the outline to skim, <a href="../../index.html#waitlist">join the SitePilot waitlist</a>. This blog runs on the same rules.</p>
+      <p class="blog-cta">Want this cadence on your product blog? <a href="../../index.html#waitlist">Join the SitePilot waitlist</a>.</p>
+    </article>
+  </main>
+
+  <footer class="wrap footer">
+    <div>© 2026 Zed · SitePilot · Dogfood post</div>
+    <nav aria-label="Site">
+      <a href="../../index.html">Home</a>
+      <a href="../">Blog</a>
+      <a href="../../index.html#waitlist">Waitlist</a>
+    </nav>
+  </footer>
+</body>
+</html>
