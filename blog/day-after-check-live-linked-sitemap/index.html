@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>The day-after check: is the new post live, linked, and in the sitemap? — SitePilot by Zed</title>
+  <meta name="description" content="Publishing is not the same as being live. Here is the short check a small SaaS team runs after every push, and again the next morning, to confirm a new post loads, is linked, and is listed in the sitemap." />
+  <link rel="canonical" href="https://drewmorela.github.io/sitepilot-waitlist/blog/day-after-check-live-linked-sitemap/" />
+  <link rel="stylesheet" href="../../styles.css" />
+</head>
+<body>
+  <div class="draft-banner">Dogfood blog · SitePilot by Zed · quality-gated cadence</div>
+
+  <header class="wrap nav">
+    <div class="brand"><span class="mark" aria-hidden="true"></span> SitePilot <span style="color:var(--muted);font-weight:500;font-size:.9rem">by Zed</span></div>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="../../index.html">Home</a>
+      <a href="../../problem.html">The problem</a>
+      <a href="../">Blog</a>
+      <a class="btn btn-primary" href="../../index.html#waitlist" style="padding:.55rem 1rem;font-size:.9rem">Join waitlist</a>
+    </nav>
+  </header>
+
+  <main>
+    <article class="wrap blog-article">
+      <p class="blog-meta"><a href="../">← Blog</a> · <time datetime="2026-12-15">2026-12-15</time></p>
+      <h1>The day-after check: is the new post live, linked, and in the sitemap?</h1>
+<p>Every check before publish asks one question: is this draft good enough to go out? None of them can answer the next one: did it actually go out, in the shape you approved, where readers and search engines can find it?</p>
+<p>A post can pass every pre-publish gate and still land as a page that does not load, names the wrong address as its real home, or has nothing pointing to it. Nobody notices, because whoever pushed it already moved on.</p>
+<p>This post is for founders of small software companies who approve agent-drafted posts rather than write them. The goal stays the same: <strong>more qualified people engaging with the product every month while the team keeps building.</strong> A post that is not really live engages nobody, so the last check is the one that confirms it is.</p>
+<h2>Published is not the same as live</h2>
+<p>&quot;Published&quot; usually means someone ran a command or clicked a button. &quot;Live&quot; means a stranger can load the page, a search engine can find it, and the rest of the site leads to it. The gap between the two is where quiet failures live:</p>
+<table><tr><th>What you think happened</th><th>What can actually happen</th></tr><tr><td>The post is up</td><td>The address returns an error, or an old copy of the page</td></tr><tr><td>The page has one clear title</td><td>The template or a pasted block added a second main heading</td></tr><tr><td>The page names itself as the real version</td><td>The canonical tag points at a draft, an old slug, or another post</td></tr><tr><td>Search engines can find it</td><td>The sitemap was not rebuilt, so the new address is missing</td></tr><tr><td>Readers can find it</td><td>The blog index skipped it, and no other post links to it</td></tr></table>
+<p>None of these show up in the editor. You only see them on the live site.</p>
+<h2>The five checks after every push</h2>
+<p>On this blog, the post-publish gate is a small script called <code>verify_live.py</code>. After every push we run it on the new post and on the posts that just gained a link to it. It looks only at the live site and fails closed unless all five hold:</p>
+<ol><li><strong>The page loads.</strong> The new address returns a normal success response.</li><li><strong>It has exactly one main heading.</strong> The served page has one H1, not zero and not two. This is the live twin of the pre-publish rule in <a href="../two-h1s-qa-gate/">catching two H1s before publish</a>, because a template can add a heading the draft never had. The rest of the outline gets its own pre-publish pass in the <a href="../heading-order-skipped-levels-check/">heading order check</a>.</li><li><strong>The canonical tag names this page.</strong> The page&#x27;s canonical tag must point at its own address, written exactly the same way. The <a href="../canonical-url-mistakes-refreshing-post/">canonical URL mistakes post</a> covers why a canonical that names anything else tells search engines to look somewhere else.</li><li><strong>That canonical address loads too.</strong> A canonical pointing at an address that errors is no better than none.</li><li><strong>The post is listed.</strong> Its address appears in the live sitemap and in the live blog index.</li></ol>
+<p>The rule that goes with it is simple: <strong>a ship is not logged as done until this check passes.</strong> If it fails, the fix comes before the report, not after.</p>
+<h2>Why run it again the next day</h2>
+<p>The first run happens in the same sitting as the push. The second run is the day-after check: the next morning, before anything else ships, run it again over the whole blog, not just the new post.</p>
+<p>Three reasons it is worth the minute:</p>
+<ul><li><strong>Hosting is not instant everywhere.</strong> A host or a cache can serve an older copy for a while after a push. If yesterday&#x27;s pass is today&#x27;s fail, you want to know before the next post lands.</li><li><strong>Other changes touch old posts.</strong> A reciprocal link edit, a template tweak, or a slug change can break a post that was fine yesterday. The <a href="../after-slug-change-broken-link-sweep/">after a slug change sweep</a> is the deliberate version of this; the day-after run catches the accidental version.</li><li><strong>Some failures are not real.</strong> Network checks occasionally fail for a moment. On one ship day in early December, our full run reported two older posts whose canonical address had not loaded. Both loaded on a recheck, and the rerun passed every post. The habit that came out of it: <strong>rerun once before treating a single network failure as real,</strong> and log both runs.</li></ul>
+<p>The <a href="../qa-gates-before-you-publish/">QA gates before you publish</a> stop bad drafts. This check stops good drafts from landing badly.</p>
+<h2>Linked means more than listed</h2>
+<p>The original five checks prove a post is listed: the sitemap and the blog index both carry it. Listed is not the same as linked. A post that only appears in the index is an orphan in every way that matters to a reader halfway through another article. The post on <a href="../internal-link-debt-orphan-posts/">internal link debt and orphan posts</a> explains why that costs more than it looks.</p>
+<p>So in December we added one optional check to the same script. With <code>--min-inbound 2</code>, it also fetches every live post on the blog and fails any post that fewer than two other live posts link to. The blog index and a page&#x27;s links to itself do not count. If a page it needs to count from does not load, that is a failure too, so the number is never quietly low.</p>
+<p>Two inbound links is the number our pipeline already aims for: every new post ships with links added from two older posts, as in the <a href="../reciprocal-linking-checklist/">reciprocal linking checklist</a>. The day-after check now confirms those links are on the live pages, not just in the plan.</p>
+<h2>What our own archive shows today</h2>
+<p>We ran both versions over the 32 posts live on this blog on the morning of December 15:</p>
+<ul><li><strong>The five original checks: 32 of 32 pass.</strong> Every page loads, has one H1 and a self-referencing canonical that loads, and appears in both the live sitemap and the live blog index. The sitemap and the index each list 32 posts.</li><li><strong>The inbound check at two: 32 of 32 pass.</strong> Across the 32 pages, 232 pairs of posts are linked (one post linking to another, each pair counted once). Every post has at least two other posts linking to it.</li><li><strong>At three, four posts would fail.</strong> Four posts have exactly two inbound links, and three of them are among the four most recent ships, which have not had time to collect more. The newest post, published the morning before, is one of them. The most-linked post is the QA gates post, with 29 other posts pointing at it.</li></ul>
+<p>That is why the threshold is a setting. Two is the floor we can honestly hold today; a post below it means a reciprocal edit did not land or a later change removed a link.</p>
+<p>When the script was first added in November, its baseline run passed every post live at the time, and it correctly failed a post that was scheduled but not pushed yet, because that address did not exist. It has not caught a real live failure on this blog since. That is the honest baseline. The point is that the first real break gets found the same morning, not whenever someone happens to click.</p>
+<h2>What the founder actually reads</h2>
+<p>You do not need to run the script yourself. What you should get from whoever publishes, agent or person, is one short line per ship:</p>
+<ol><li><strong>The live address of the new post.</strong></li><li><strong>Pass or fail on the five checks,</strong> for the new post and for the posts that gained a link to it.</li><li><strong>The inbound count for the new post.</strong> Two or more, or a note on why not yet.</li><li><strong>The day-after result for the whole blog,</strong> with any rerun noted.</li></ol>
+<p>That fits in the <a href="../monday-seo-digest-for-founders/">Monday SEO digest</a> as a single row per post. A fail is the only line that needs your attention, and it should arrive with the fix named. As with the <a href="../pre-publish-image-weight-check/">pre-publish image weight check</a>, the script does the tedious part.</p>
+<h2>Start this week</h2>
+<ol><li>Open your most recent post in a private browser window and confirm it loads.</li><li>View the page source and confirm there is one H1 and a canonical tag naming that exact address.</li><li>Open your sitemap and your blog index and search both for the new slug.</li><li>Count the other posts that link to it. If the answer is zero or one, add a link from an older post that covers a nearby question.</li><li>Tomorrow morning, do it again, for every post.</li></ol>
+<p>If you want a publishing agent that runs this check after every push, and again the next day, and hands you one line with the result, <a href="../../index.html#waitlist">join the SitePilot waitlist</a>. This blog runs on the same rules.</p>
+      <p class="blog-cta">Want this cadence on your product blog? <a href="../../index.html#waitlist">Join the SitePilot waitlist</a>.</p>
+    </article>
+  </main>
+
+  <footer class="wrap footer">
+    <div>© 2026 Zed · SitePilot · Dogfood post</div>
+    <nav aria-label="Site">
+      <a href="../../index.html">Home</a>
+      <a href="../">Blog</a>
+      <a href="../../index.html#waitlist">Waitlist</a>
+    </nav>
+  </footer>
+</body>
+</html>
