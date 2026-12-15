@@ -1,7 +1,8 @@
 /**
- * SitePilot waitlist capture (offline-friendly stub)
- * Stores submissions in localStorage and supports JSON/CSV download + clipboard.
- * No network required. No payments. Draft / waitlist only.
+ * SitePilot waitlist capture
+ * Stores submissions in localStorage, then opens a prefilled mailto: to the
+ * SitePilot waitlist inbox so the signup reaches us once the visitor hits send.
+ * No third-party form service. No payments.
  */
 (function () {
   var STORAGE_KEY = "sitepilot_waitlist_v1";
@@ -177,6 +178,27 @@
     );
   }
 
+  var INBOX = "sitepilot-waitlist@agentmail.to";
+
+  function buildMailto(entry) {
+    var lines = [
+      "Please add me to the SitePilot waitlist.",
+      "",
+      "Email: " + entry.email,
+      "Site URL: " + (entry.site || "(not provided)")
+    ];
+    if (entry.cms) lines.push("Blog platform: " + entry.cms);
+    if (entry.notes) lines.push("Notes: " + entry.notes);
+    return (
+      "mailto:" +
+      INBOX +
+      "?subject=" +
+      encodeURIComponent("Join the SitePilot waitlist") +
+      "&body=" +
+      encodeURIComponent(lines.join("\n"))
+    );
+  }
+
   function init() {
     var form = document.querySelector("form.form");
     if (!form) return;
@@ -187,13 +209,8 @@
     form.removeAttribute("enctype");
     form.setAttribute("novalidate", "novalidate");
 
-    var note = form.querySelector(".form-note");
-    if (note) {
-      note.innerHTML =
-        "Saved on this device (localStorage). " +
-        exportHint(loadMeta()) +
-        " No live checkout.";
-    }
+    var note = null; // form note is static customer copy now; operator handlers check for it.
+    // Keep the customer-facing note from the HTML; do not inject operator export text.
 
     var status = document.createElement("p");
     status.className = "form-note";
@@ -329,7 +346,10 @@
     tools.appendChild(csvBtn);
     tools.appendChild(copyBtn);
     tools.appendChild(countBtn);
-    form.appendChild(tools);
+    // Operator export tools are only shown with ?operator=1, not to visitors.
+    if (/[?&]operator=1(&|$)/.test(window.location.search)) {
+      form.appendChild(tools);
+    }
 
     form.addEventListener("submit", function (ev) {
       ev.preventDefault();
@@ -367,25 +387,31 @@
           e.email && e.email.toLowerCase() === entry.email.toLowerCase()
         );
       });
-      if (dup) {
-        setStatus(
-          status,
-          "That email is already on this browser’s waitlist. Use Download JSON/CSV or Copy JSON to export.",
-          true
-        );
-        return;
+      if (!dup) {
+        entries.push(entry);
+        saveEntries(entries);
       }
-
-      entries.push(entry);
-      saveEntries(entries);
       form.reset();
-      setStatus(
-        status,
-        "You’re on the waitlist (" +
-          entries.length +
-          " on this device). Export with Download JSON, CSV, or Copy JSON.",
-        true
+
+      var mailto = buildMailto(entry);
+      setStatus(status, "", true);
+      status.textContent = "";
+      status.appendChild(
+        document.createTextNode(
+          "Almost done: hit send in your email app to finish joining the waitlist. " +
+            "If your email app didn’t open, "
+        )
       );
+      var link = document.createElement("a");
+      link.href = mailto;
+      link.textContent = "click here to open the email";
+      status.appendChild(link);
+      status.appendChild(
+        document.createTextNode(
+          ", or send your email and site URL to " + INBOX + "."
+        )
+      );
+      window.location.href = mailto;
     });
   }
 
