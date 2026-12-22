@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Structured data a small SaaS blog actually needs (checked before publish) — SitePilot by Zed</title>
+  <meta name="description" content="Most small SaaS blogs need one small block of Article structured data, not a pile of rich-result tricks. Here is what to include, what to skip, and the pre-publish check that keeps it matching the page." />
+  <link rel="canonical" href="https://drewmorela.github.io/sitepilot-waitlist/blog/structured-data-small-saas-blog-check/" />
+  <link rel="stylesheet" href="../../styles.css" />
+</head>
+<body>
+  <div class="draft-banner">Dogfood blog · SitePilot by Zed · quality-gated cadence</div>
+
+  <header class="wrap nav">
+    <div class="brand"><span class="mark" aria-hidden="true"></span> SitePilot <span style="color:var(--muted);font-weight:500;font-size:.9rem">by Zed</span></div>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="../../index.html">Home</a>
+      <a href="../../problem.html">The problem</a>
+      <a href="../">Blog</a>
+      <a class="btn btn-primary" href="../../index.html#waitlist" style="padding:.55rem 1rem;font-size:.9rem">Join waitlist</a>
+    </nav>
+  </header>
+
+  <main>
+    <article class="wrap blog-article">
+      <p class="blog-meta"><a href="../">← Blog</a> · <time datetime="2026-12-22">2026-12-22</time></p>
+      <h1>Structured data a small SaaS blog actually needs (checked before publish)</h1>
+<p>Structured data is a short block of code in a page&#x27;s head that tells search engines, in a fixed format, what the page is: an article, its title, when it was published, who wrote it. Readers never see it. Search engines read it alongside the visible page.</p>
+<p>It has a reputation for being either essential or a scam, depending on who is selling it. For a small SaaS blog it is neither. It is a small, one-time template change with a modest upside, plus one way to get it wrong that matters more than the upside: markup that disagrees with the page it sits on.</p>
+<p>This post is for founders of small software companies who approve agent-drafted posts rather than write them. The goal stays the same: <strong>more qualified people engaging with the product every month while the team keeps building.</strong> Structured data does not create readers. It helps search engines describe your posts accurately to the readers who are already searching.</p>
+<h2>What structured data does, and what it does not</h2>
+<p>Google&#x27;s own documentation for <a href="https://developers.google.com/search/docs/appearance/structured-data/article">Article structured data</a> says it can help Google understand the page and show better title text, images, and date information in results. It also says, in the same documentation set, that Google does not guarantee any rich result will appear.</p>
+<p>So set expectations plainly:</p>
+<table><tr><th>It can</th><th>It cannot</th></tr><tr><td>State the title, dates, and author unambiguously</td><td>Make a thin post rank</td></tr><tr><td>Reduce guessing about which date is the publish date</td><td>Guarantee stars, images, or any special result</td></tr><tr><td>Give a consistent signal across every post via the template</td><td>Fix a page whose visible content disagrees with it</td></tr></table>
+<p>If a vendor promises traffic from markup alone, treat that the same way you would treat an invented uplift number in a case study. The rules from <a href="../customer-evidence-snippets-without-fake-case-studies/">customer-evidence snippets without fake case studies</a> apply: no source, no claim.</p>
+<h2>The one block most posts need</h2>
+<p>For a blog post, the useful type is <code>Article</code> (or its narrower form, <code>BlogPosting</code>). Google lists no required properties for it, only recommended ones. The handful that matter for a small blog:</p>
+<ul><li><strong>headline:</strong> the post title, matching the visible H1.</li><li><strong>datePublished:</strong> the publish date, with a time zone.</li><li><strong>dateModified:</strong> the last real update, with a time zone.</li><li><strong>author:</strong> a name, and optionally a link to an author or about page. Only the name goes in the name field.</li><li><strong>image:</strong> only if the post has a real image worth showing.</li></ul>
+<p>A minimal block looks like this:</p>
+<pre><code>&lt;script type=&quot;application/ld+json&quot;&gt;
+{
+  &quot;@context&quot;: &quot;https://schema.org&quot;,
+  &quot;@type&quot;: &quot;BlogPosting&quot;,
+  &quot;headline&quot;: &quot;Your post title, same as the H1&quot;,
+  &quot;datePublished&quot;: &quot;2026-12-22T09:00:00-08:00&quot;,
+  &quot;dateModified&quot;: &quot;2026-12-22T09:00:00-08:00&quot;,
+  &quot;author&quot;: { &quot;@type&quot;: &quot;Organization&quot;, &quot;name&quot;: &quot;Your product&quot; },
+  &quot;mainEntityOfPage&quot;: &quot;https://example.com/blog/your-post/&quot;
+}
+&lt;/script&gt;</code></pre>
+<p>That is the whole thing. It belongs in the post template, filled from the same fields that already produce the title tag, the canonical tag, and the date shown on the page. Nobody should hand-write it per post.</p>
+<p>A <code>BreadcrumbList</code> block (Home, Blog, Post) is a reasonable second addition once the first one is stable. It is optional, and it is not worth doing before the Article block matches every page.</p>
+<h2>What to skip</h2>
+<p>The bigger risk on a small blog is adding markup that does not belong. Skip these unless a page genuinely is that thing:</p>
+<ol><li><strong>FAQ markup on posts that are not FAQ pages.</strong> In August 2023 Google <a href="https://developers.google.com/search/blog/2023/08/howto-faq-changes">changed how it shows FAQ and How-to rich results</a>: FAQ results are now shown only for well-known, authoritative government and health sites, and How-to results were later dropped entirely. Wrapping every post&#x27;s subheadings in FAQ markup now buys nothing.</li><li><strong>Ratings and reviews you did not collect.</strong> Star markup on your own product page, with numbers you made up or pulled from somewhere else, is spam in markup form.</li><li><strong>Markup for content that is not visible on the page.</strong> If a reader cannot see it, it should not be in the structured data.</li><li><strong>Five types where one will do.</strong> More markup is more fields to keep in sync and more ways to disagree with the page.</li></ol>
+<h2>The pre-publish check: markup must match the page</h2>
+<p>This is the check that matters. Structured data that disagrees with the visible page is worse than none, because it is a confident, machine-readable wrong answer. Before publish, compare four pairs:</p>
+<table><tr><th>Structured data field</th><th>Must match</th></tr><tr><td>headline</td><td>The visible H1 (and closely track the title tag)</td></tr><tr><td>datePublished</td><td>The date shown on the page and in the post&#x27;s front matter</td></tr><tr><td>dateModified</td><td>The last real update, not today&#x27;s date on every build</td></tr><tr><td>mainEntityOfPage / URL</td><td>The canonical URL, exactly</td></tr></table>
+<p>Each of these pairs already has a sibling check in this pipeline. The H1 must be unique, per <a href="../two-h1s-qa-gate/">catching two H1s before publish</a>. The title tag follows <a href="../title-tags-match-cluster-sentence/">title tags that match the cluster sentence</a>. The canonical rules are in <a href="../canonical-url-mistakes-refreshing-post/">canonical URL mistakes when refreshing a post</a>, and a structured data URL that names a different address repeats the same mistake in a second place.</p>
+<p>The dateModified row deserves a warning of its own. A template that stamps the build time into dateModified on every publish tells search engines every post changed today. Only change it when the content really changed, as described in <a href="../refresh-or-rewrite-aging-post/">refresh or rewrite an aging post</a>.</p>
+<p>After publish, run the page through a validator such as Schema.org&#x27;s validator (checking against the <a href="https://schema.org/Article">Schema.org Article definition</a>) once, then let the template carry it. Add the four-pair comparison to the <a href="../day-after-check-live-linked-sitemap/">day-after check</a> so a template change that breaks it shows up the next morning, not months later.</p>
+<h2>What our own blog carries today</h2>
+<p>We checked the 34 posts live on this blog, plus the home page, on December 22. <strong>None of them carry any structured data.</strong> Every post does have the pieces the block would be built from: a title tag, a meta description, a self-referencing canonical, and a visible publish date in a machine-readable time element. None shows an author name yet.</p>
+<p>We are not adding it this week, and the reason is a pipeline rule, not a lack of interest. Adding the block means changing the post template, and changing the template means re-rendering every live post. Our pipeline has a rule against bulk re-renders, because several live pages carry small hand edits (mostly reciprocal links) that the source files do not. A re-render would quietly undo them.</p>
+<p>So the plan is the honest version: describe the check now, schedule the template change as its own deliberate job with its own before-and-after comparison of every page, and run it outside a holiday week. Until then, this post describes a check we would run, not one we have run on our own pages.</p>
+<h2>What the founder actually approves</h2>
+<p>You do not need to read JSON. What you should get from whoever owns the template, agent or person, is:</p>
+<ol><li><strong>Which types the template emits.</strong> For most small blogs: Article or BlogPosting, maybe BreadcrumbList. Anything else needs a reason.</li><li><strong>A yes on the four-pair match</strong> for the new post: headline, published date, modified date, URL.</li><li><strong>Confirmation that nothing invisible is marked up,</strong> especially ratings and FAQs.</li><li><strong>The usual gates.</strong> The same <a href="../qa-gates-before-you-publish/">QA gates before you publish</a> that every post passes, with the markup check alongside the <a href="../meta-description-founder-approves-30-seconds/">meta description check</a>.</li></ol>
+<p>That fits on one line of the <a href="../monday-seo-digest-for-founders/">Monday SEO digest</a> per post.</p>
+<h2>Start this week</h2>
+<ol><li>Open one of your posts, view the source, and search for &quot;ld+json.&quot; Note what you find, including nothing.</li><li>If there is markup, compare its headline, dates, and URL with the visible page and the canonical tag.</li><li>If any FAQ or rating markup sits on a page that is not a FAQ or does not collect reviews, list it for removal.</li><li>If there is none, write down the five fields above and where your template already has each one.</li><li>Schedule the template change as its own task, with a before-and-after check of every page.</li></ol>
+<p>If you want a publishing agent that keeps the title, dates, canonical, and markup in step on every post, and tells you in one line when they disagree, <a href="../../index.html#waitlist">join the SitePilot waitlist</a>. This blog runs on the same rules.</p>
+      <p class="blog-cta">Want this cadence on your product blog? <a href="../../index.html#waitlist">Join the SitePilot waitlist</a>.</p>
+    </article>
+  </main>
+
+  <footer class="wrap footer">
+    <div>© 2026 Zed · SitePilot · Dogfood post</div>
+    <nav aria-label="Site">
+      <a href="../../index.html">Home</a>
+      <a href="../">Blog</a>
+      <a href="../../index.html#waitlist">Waitlist</a>
+    </nav>
+  </footer>
+</body>
+</html>
