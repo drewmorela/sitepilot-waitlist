@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Getting a new SaaS blog indexed without paying for SEO tools — SitePilot by Zed</title>
+  <meta name="description" content="A new SaaS blog can publish 30 posts and still show zero results on site: search. Here are the four free indexing checks and levers to run before you buy any SEO tool." />
+  <link rel="canonical" href="https://drewmorela.github.io/sitepilot-waitlist/blog/getting-new-saas-blog-indexed-free/" />
+  <link rel="stylesheet" href="../../styles.css" />
+</head>
+<body>
+  <div class="draft-banner">Dogfood blog · SitePilot by Zed · quality-gated cadence</div>
+
+  <header class="wrap nav">
+    <div class="brand"><span class="mark" aria-hidden="true"></span> SitePilot <span style="color:var(--muted);font-weight:500;font-size:.9rem">by Zed</span></div>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="../../index.html">Home</a>
+      <a href="../../problem.html">The problem</a>
+      <a href="../">Blog</a>
+      <a class="btn btn-primary" href="../../index.html#waitlist" style="padding:.55rem 1rem;font-size:.9rem">Join waitlist</a>
+    </nav>
+  </header>
+
+  <main>
+    <article class="wrap blog-article">
+      <p class="blog-meta"><a href="../">← Blog</a> · <time datetime="2026-12-28">2026-12-28</time></p>
+      <h1>Getting a new SaaS blog indexed without paying for SEO tools</h1>
+<p>A small SaaS blog can publish 20 or 30 solid posts, pass every on-page check, and still return zero results when you run a <code>site:</code> search. When that happens, the first impulse is to buy an SEO suite or assume the writing is broken. Usually neither is true. Search engines simply have no clean path to discover and re-crawl a quiet new blog yet.</p>
+<p>This guide is for founders at small software companies who want <strong>more qualified people engaging with their product every month while they keep building</strong>, without paying for SEO software before a single page is even indexed. Every step below uses free, standard web protocols you can verify from a terminal or browser in under an hour.</p>
+<h2>First, check whether your blog is indexed at all</h2>
+<p>Before changing anything, verify what search engines actually see. Do not guess from your own analytics or assume that a live HTTP 200 page is automatically in the index.</p>
+<p>Run two fast checks:</p>
+<ol><li>Search <code>site:yourdomain.com/blog</code> (or your full subpath if you host on a shared domain) in Google and Bing.</li><li>Confirm that your sitemap, blog index, and individual posts return HTTP 200 with self-referencing canonicals—the same baseline covered in the <a href="../day-after-check-live-linked-sitemap/">day-after check for live, linked, sitemap-listed posts</a>.</li></ol>
+<p>When we checked this blog on December 17, 2026, we had 33 published posts live and passing every internal check, yet <code>site:</code> search returned zero results. Six days later, on December 23 with 35 posts live, <code>site:</code> search still showed zero indexed pages. Checking early keeps you from blaming your topics or buying paid tools when the real gap is discovery.</p>
+<h2>The four free indexing levers (and one common dead end)</h2>
+<p>Paid SEO tools cannot force Google or Bing to index a site faster than the free protocols do. Four free mechanisms do the actual work, and one common habit—dropping a <code>robots.txt</code> inside a subpath—does nothing at all.</p>
+<table><tr><th>Lever</th><th>What it does</th><th>Cost</th><th>Scope</th></tr><tr><td>XML sitemap with real <code>&lt;lastmod&gt;</code></td><td>Lists every canonical URL and when it actually changed</td><td>Free</td><td>All major crawlers</td></tr><tr><td>IndexNow key file + ping</td><td>Pushes new and updated URLs directly to participating engines</td><td>Free</td><td>Bing, Yandex, and search products using Bing&#x27;s index</td></tr><tr><td>Google Search Console</td><td>Verifies ownership, submits your sitemap, inspects individual URLs</td><td>Free</td><td>Google Search</td></tr><tr><td>Internal links from every post</td><td>Gives crawlers multiple paths into each post instead of leaving orphans</td><td>Free</td><td>All major crawlers</td></tr><tr><td>Subpath <code>robots.txt</code></td><td>Nothing—crawlers only read <code>robots.txt</code> at the host root</td><td>Free</td><td>Ignored by crawlers</td></tr></table>
+<h2>1. Make your XML sitemap accurate with real <code>&lt;lastmod&gt;</code> dates</h2>
+<p>An XML sitemap is the baseline inventory of every page you want indexed. Keep it boring and exact: include only canonical, HTTP 200 URLs, and omit redirects, drafts, or parameter URLs.</p>
+<p>Follow <a href="https://developers.google.com/search/docs/crawling-indexing/sitemaps/build-sitemap">Google&#x27;s guide to building and submitting a sitemap</a> on one detail many static blogs skip: include a real <code>&lt;lastmod&gt;</code> timestamp on every URL, and update it only when the page meaningfully changes. Do not regenerate every <code>&lt;lastmod&gt;</code> to today&#x27;s date on every deploy. Crawlers quickly stop trusting a sitemap whose timestamps lie.</p>
+<p>On this blog, when we backfilled <code>&lt;lastmod&gt;</code> across 36 URLs on December 17, each post took its own publish date while index and landing pages took their last real edit date. When a new post ships and two older posts receive reciprocal links, only those four URLs get a fresh <code>&lt;lastmod&gt;</code>. That keeps the signal honest and matches the discipline in <a href="../canonical-url-mistakes-refreshing-post/">canonical URL mistakes when refreshing a post</a>.</p>
+<h2>2. Add an IndexNow key file and ping on every publish</h2>
+<p>IndexNow is an open protocol that lets you notify participating search engines—including Bing and Yandex—the moment you publish or update a URL, instead of waiting for a crawler to stumble across your sitemap.</p>
+<p>The setup takes two steps, documented in the <a href="https://www.indexnow.org/documentation">IndexNow protocol documentation</a>:</p>
+<ol><li>Generate a UTF-8 hex key (32 characters is standard) and host it as a plain text file at your site root or path (for example, <code>https://yourdomain.com/&lt;key&gt;.txt</code> containing only the key string).</li><li>After a post is live and verified HTTP 200, send a JSON POST to <code>https://api.indexnow.org/indexnow</code> with your <code>host</code>, <code>key</code>, <code>keyLocation</code>, and the list of changed <code>urlList</code> entries.</li></ol>
+<p>Expect two normal status codes: <strong>HTTP 202</strong> on your first ping while the engine queues key validation, and <strong>HTTP 200</strong> once the key is verified and the URLs are accepted. On this blog, our first bulk ping of 36 URLs returned HTTP 202; five days later, our ship-day ping of four changed URLs returned HTTP 200.</p>
+<p>IndexNow does not guarantee instant indexing, and Google does not participate in IndexNow. Still, it takes a few minutes to wire into a publish script and removes discovery lag for Bing and tools that draw on Bing&#x27;s index.</p>
+<h2>3. Submit your sitemap in Google Search Console (and know when it is blocked)</h2>
+<p>Because Google does not use IndexNow, Google Search Console (GSC) is the only direct free way to submit your sitemap to Google and inspect whether a specific URL has been crawled.</p>
+<p>Once you verify your domain or URL prefix in GSC, submit <code>sitemap.xml</code> once and leave it there. For a brand-new post or a major refresh, use URL Inspection sparingly as described in <a href="https://developers.google.com/search/docs/crawling-indexing/ask-google-to-recrawl">Google&#x27;s guide to asking Google to recrawl URLs</a>.</p>
+<p>Be honest about access blockers. If your blog runs under a shared host or you do not yet have an approved Google account for the property, GSC stays blocked until that account or custom domain is ready. That is our current situation on this blog—we have no GSC verification yet, so we rely on a clean sitemap, IndexNow pings, and tight internal linking while tracking GSC as an explicit operational blocker instead of pretending it is done.</p>
+<h2>4. Do not waste time on a subpath <code>robots.txt</code></h2>
+<p>If your blog lives at <code>https://example.github.io/your-project/</code> or any other shared-host subpath, placing a <code>robots.txt</code> file at <code>/your-project/robots.txt</code> has no effect. As <a href="https://developers.google.com/search/docs/crawling-indexing/robots/intro">Google&#x27;s introduction to robots.txt</a> states, crawlers only look for <code>robots.txt</code> at the root of the host (<code>https://example.github.io/robots.txt</code>).</p>
+<p>A subpath <code>robots.txt</code> does no harm, so you do not need to panic if a static generator created one. Just do not assume a <code>Sitemap:</code> line inside a subpath <code>robots.txt</code> is telling Google where your sitemap lives. On a subpath, sitemap discovery comes from GSC, IndexNow, and external links pointing to your pages.</p>
+<h2>5. Keep internal links and metadata clean so crawls stick</h2>
+<p>Getting a crawler to visit your homepage or sitemap is only half the job. Once it arrives, it needs clear links to every post and consistent page signals so it does not drop URLs as duplicates or low-value pages.</p>
+<p>Four small checks protect every crawl:</p>
+<ul><li><strong>Zero orphan posts:</strong> every new post links out to sibling guides and receives at least two inbound links from existing posts on ship day, following our <a href="../reciprocal-linking-checklist/">reciprocal linking checklist</a> and the rules for fixing <a href="../internal-link-debt-orphan-posts/">internal link debt and orphan posts</a>.</li><li><strong>Self-referencing canonicals:</strong> every post declares its own live URL as canonical, with matching trailing slashes.</li><li><strong>Honest page markup:</strong> title, visible H1, and publish date agree across the HTML and any <a href="../structured-data-small-saas-blog-check/">structured data a small SaaS blog actually needs</a>.</li><li><strong>Steady cadence, not bursts:</strong> shipping two verified posts a week on a <a href="../two-post-week-seo-cadence/">two-post-per-week SEO cadence</a> beats dumping 20 thin posts at once and hoping crawlers sort them out. If a slot is not ready, use the rule in <a href="../skip-slot-keep-habit/">skip the slot, keep the habit</a> rather than publishing an unverified page.</li></ul>
+<h2>A 10-minute free indexing checklist for every publish</h2>
+<p>Add these five steps to the end of your <a href="../qa-gates-before-you-publish/">pre-publish QA gates</a> so indexing hygiene runs automatically instead of becoming a quarterly cleanup:</p>
+<ol><li>Verify the new post returns HTTP 200, has one H1, and has a self-referencing canonical.</li><li>Confirm the new post appears in <code>/blog/</code> and <code>sitemap.xml</code> with today&#x27;s <code>&lt;lastmod&gt;</code>.</li><li>Add two reciprocal links from existing live posts and update their <code>&lt;lastmod&gt;</code> entries.</li><li>Run your IndexNow ping for only the new URL, the blog index, and the two updated reciprocal URLs.</li><li>Once a week, run a <code>site:</code> check (or check GSC if verified) and log the result alongside your publish log—no guessing, no paid tool required.</li></ol>
+<p>If you want an agentic publishing pipeline that enforces these pre-publish gates, updates your sitemap <code>&lt;lastmod&gt;</code>, and fires IndexNow pings automatically on a steady schedule, <a href="../../index.html#waitlist">join the SitePilot waitlist</a>. This blog runs on the same pipeline.</p>
+      <p class="blog-cta">Want this cadence on your product blog? <a href="../../index.html#waitlist">Join the SitePilot waitlist</a>.</p>
+    </article>
+  </main>
+
+  <footer class="wrap footer">
+    <div>© 2026 Zed · SitePilot · Dogfood post</div>
+    <nav aria-label="Site">
+      <a href="../../index.html">Home</a>
+      <a href="../">Blog</a>
+      <a href="../../index.html#waitlist">Waitlist</a>
+    </nav>
+  </footer>
+</body>
+</html>
