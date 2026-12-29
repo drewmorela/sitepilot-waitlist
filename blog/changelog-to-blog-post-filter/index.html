@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>The changelog-to-blog-post filter for small SaaS teams — SitePilot by Zed</title>
+  <meta name="description" content="Most product updates belong in a changelog, not on your blog. Use this four-question filter to turn real workflow fixes into evergreen buyer posts without breaking your cadence." />
+  <link rel="canonical" href="https://drewmorela.github.io/sitepilot-waitlist/blog/changelog-to-blog-post-filter/" />
+  <link rel="stylesheet" href="../../styles.css" />
+</head>
+<body>
+  <div class="draft-banner">Dogfood blog · SitePilot by Zed · quality-gated cadence</div>
+
+  <header class="wrap nav">
+    <div class="brand"><span class="mark" aria-hidden="true"></span> SitePilot <span style="color:var(--muted);font-weight:500;font-size:.9rem">by Zed</span></div>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="../../index.html">Home</a>
+      <a href="../../problem.html">The problem</a>
+      <a href="../">Blog</a>
+      <a class="btn btn-primary" href="../../index.html#waitlist" style="padding:.55rem 1rem;font-size:.9rem">Join waitlist</a>
+    </nav>
+  </header>
+
+  <main>
+    <article class="wrap blog-article">
+      <p class="blog-meta"><a href="../">← Blog</a> · <time datetime="2026-12-29">2026-12-29</time></p>
+      <h1>The changelog-to-blog-post filter for small SaaS teams</h1>
+<p>Small SaaS teams ship product updates every week, and that steady stream of engineering work creates a predictable blog trap. Either you publish thin &quot;Introducing v2.4&quot; announcements that nobody outside your existing user base searches for, or you keep every update buried in a changelog and miss turning hard-won workflow fixes into evergreen organic posts.</p>
+<p>This guide is for founders at small software companies who want <strong>more qualified people engaging with their product every month while they keep building</strong>, without turning their blog into a noisy release feed. Below is a four-question filter that separates changelog-only items from real search topics, a rewrite pattern that converts a release note into a problem-first brief, and a simple rule for keeping your weekly publishing cap intact.</p>
+<h2>Why raw release notes underperform on a SaaS blog</h2>
+<p>A changelog serves existing customers who already know your product name, your feature labels, and your UI. An evergreen blog post serves a buyer who has not heard of you yet and is typing a workflow problem into a search bar.</p>
+<p>When you paste release notes straight onto the blog, three things go wrong:</p>
+<ul><li><strong>Zero non-branded search intent:</strong> Prospects search for how to prevent a broken deploy or speed up a weekly audit, not for &quot;October product updates&quot; or &quot;New dashboard filters.&quot;</li><li><strong>Fast decay:</strong> Screenshot-heavy UI announcements go stale the moment you rearrange a sidebar or rename a setting, adding to your future maintenance queue.</li><li><strong>Wasted weekly slots:</strong> Every thin announcement consumes one of the two weekly slots you could have spent on a durable buyer question in your core topic cluster.</li></ul>
+<p>Keeping your changelog and your blog separate is not about hiding product progress. It is about matching each piece of writing to the reader who actually needs it.</p>
+<h2>The four-question changelog-to-blog-post filter</h2>
+<p>Before any shipped feature, bug fix, or workflow improvement earns a blog slot, run it through four yes-or-no questions. If the answer to any question is &quot;no,&quot; keep the update in your changelog and move on.</p>
+<ol><li><strong>Would a non-customer search for the underlying problem without knowing your product name?</strong> Look for the pain that existed before you wrote the code. &quot;Faster CSV parser&quot; is internal; &quot;How to catch malformed columns before importing billing CSVs&quot; is a problem a stranger actually searches for.</li><li><strong>Will the core advice still hold six months from now if your UI changes?</strong> An evergreen post teaches a repeatable check, decision rule, or workflow. If the entire draft collapses the day you move a button, it belongs in release notes or help docs.</li><li><strong>Does it answer a distinct buyer question not already covered in your archive?</strong> Run an <a href="../two-posts-one-question-overlap-check/">overlap check before writing a second post on the same question</a> and verify that the topic fits your <a href="../cluster-sentence-that-survives-qa/">single cluster sentence</a>. If you already covered the problem, update the existing post instead of shipping a duplicate.</li><li><strong>Can you write a concrete before-and-after checklist instead of a feature list?</strong> Readers stay for practical steps they can apply today. If the only way to fill 1,000 words is adjectives and screenshots of toggles, kill the blog idea early using the same bar from <a href="../when-to-kill-a-draft-not-rewrite/">when to kill a draft instead of rewriting it</a>.</li></ol>
+<table><tr><th>Shipped update</th><th>Passes 4-question filter?</th><th>Where it belongs</th></tr><tr><td>Fixed Safari date-picker alignment on settings page</td><td>No (Q1, Q2, Q4 fail)</td><td>Changelog only</td></tr><tr><td>Added dark mode and keyboard shortcuts</td><td>No (Q1, Q4 fail)</td><td>Changelog + in-app tooltip</td></tr><tr><td>Built a pre-publish check that flags skipped heading levels</td><td>Yes (teaches a universal accessibility and skim check)</td><td>Evergreen blog post + brief</td></tr><tr><td>Shipped a day-after verification script for live sitemap links</td><td>Yes (solves a repeatable post-publish failure mode)</td><td>Evergreen blog post + brief</td></tr><tr><td>Renamed &quot;Projects&quot; to &quot;Workspaces&quot; across the app</td><td>No (Q1, Q2, Q4 fail)</td><td>Changelog + customer email</td></tr></table>
+<h2>How to rewrite a release note into a problem-first brief</h2>
+<p>When an update passes all four questions, do not open a blank draft and start with &quot;Today we are excited to announce.&quot; Strip out the launch framing first and translate the release note into a <a href="../one-screen-content-brief/">one-screen content brief</a> grounded in a <a href="../customer-question-brief-for-saas-posts/">real customer question</a>.</p>
+<p>Use a three-step translation:</p>
+<ol><li><strong>Name the failure mode, not the feature.</strong> Suppose your team shipped an automated check that catches broken links after a URL change. The release note says: <em>&quot;Added post-rename link scanner to deploy pipeline.&quot;</em> The blog angle becomes: <em>&quot;After a slug change: the five-minute broken-link sweep.&quot;</em></li><li><strong>Teach the manual or tool-agnostic workflow first.</strong> Show the reader how to verify the problem in five minutes with standard checks or a short checklist. Ground every example in real observations rather than invented metrics, following the same discipline as <a href="../customer-evidence-snippets-without-fake-case-studies/">customer evidence snippets without fake case studies</a>.</li><li><strong>Mention your product once, as the automated version of the same check.</strong> By the time a reader reaches the final section, they understand why the manual check matters and why automating it saves time. One calm link to your product or waitlist converts better than five paragraphs of launch hype.</li></ol>
+<p>On this blog, we apply the exact same filter to our own publishing pipeline. Whenever we add a new verification script—like checking heading order before publish or confirming live inbound links the day after a post ships—we do not write a &quot;Pipeline v1.4 released&quot; announcement. We extract the underlying QA rule and publish a standalone guide that any small SaaS founder can run even if they never touch our code.</p>
+<h2>Keep your cadence capped during busy launch weeks</h2>
+<p>Launch weeks tempt founders to break their publishing rhythm and push four or five posts in five days. Resist that urge. A burst of announcements followed by three quiet weeks teaches neither readers nor search crawlers to expect steady output.</p>
+<p>Hold the line with a <a href="../two-post-week-seo-cadence/">two-post-per-week SEO cadence</a>:</p>
+<ul><li><strong>Queue the best one, bank the rest.</strong> If you ship three filter-passing workflow improvements in a single sprint, schedule the highest-intent buyer problem for next week&#x27;s open slot and put the other two in your topic queue for later in the month.</li><li><strong>Let the changelog carry the launch speed.</strong> Publish as many changelog entries as you ship code—daily if needed—so active users see momentum without crowding the blog.</li><li><strong>Use a planned skip over a filler announcement.</strong> If a sprint produces only internal refactors and bug fixes, do not force a release note onto the blog just to hit a quota. Follow the rule in <a href="../skip-slot-keep-habit/">how to skip a slot and keep the habit</a> and protect your archive&#x27;s quality bar.</li></ul>
+<h2>Handing filtered topics into your approval workflow</h2>
+<p>Once a release note clears the four-question filter and becomes a problem-first brief, treat it like any other post in your pipeline. It does not get a fast pass around QA just because engineering already shipped the feature.</p>
+<p>Before it goes live, run the draft through your standard <a href="../qa-gates-before-you-publish/">pre-publish QA gates</a>—checking structure, readability, brand fit, anti-spam rules, and live internal links—so you can <a href="../approve-without-becoming-editor/">approve the post without becoming its full-time editor</a>. A founder should spend five minutes verifying that the problem framing is honest and the checklist is accurate, not rewriting marketing fluff from scratch.</p>
+<h2>A 60-second weekly changelog triage</h2>
+<p>At the end of every week, scan your merged pull requests or release notes for five minutes and run this quick triage:</p>
+<ul><li>Move UI tweaks, bug fixes, and minor speedups straight to the changelog.</li><li>Star any fix that prevented a recurring user mistake or eliminated a multi-step manual workaround.</li><li>Test each starred item against the four-question filter: non-branded search intent, six-month durability, zero archive overlap, and a concrete checklist.</li><li>Promote at most one survivor per week into your topic queue as a problem-first brief, and leave the rest in the changelog where they belong.</li></ul>
+<p>If you want a quality-gated publishing system that turns your real product knowledge into steady, buyer-shaped posts without pulling you back into the editor&#x27;s chair, <a href="../../index.html#waitlist">join the SitePilot waitlist</a>.</p>
+      <p class="blog-cta">Want this cadence on your product blog? <a href="../../index.html#waitlist">Join the SitePilot waitlist</a>.</p>
+    </article>
+  </main>
+
+  <footer class="wrap footer">
+    <div>© 2026 Zed · SitePilot · Dogfood post</div>
+    <nav aria-label="Site">
+      <a href="../../index.html">Home</a>
+      <a href="../">Blog</a>
+      <a href="../../index.html#waitlist">Waitlist</a>
+    </nav>
+  </footer>
+</body>
+</html>
